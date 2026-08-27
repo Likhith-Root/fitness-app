@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #151517;
+  --card-foreground: #f5f5f5;
+  --primary: #ff6a1a;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f22;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1c1c1f;
+  --muted-foreground: #9b9ba3;
+  --border: #262629;
+  --ring: #ff6a1a;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  main {
+    @apply mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-28 pt-5;
+  }
+
+  h1 {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-base font-semibold text-foreground;
+  }
+
+  main section,
+  main form {
+    @apply flex flex-col gap-3 rounded-2xl border border-border bg-card p-4;
+  }
+
+  p {
+    @apply my-1 text-sm text-muted-foreground;
+  }
+
+  label {
+    @apply inline-flex flex-wrap items-center gap-2 text-sm text-muted-foreground;
+  }
+
+  input {
+    @apply h-9 rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none;
+  }
+
+  input:focus-visible {
+    @apply ring-2 ring-ring;
+  }
+
+  input[type="checkbox"] {
+    @apply h-4 w-4 accent-primary;
+  }
+
+  select {
+    @apply h-9 rounded-lg border border-border bg-background px-2 text-sm text-foreground;
+  }
+
+  button:not([class]) {
+    @apply h-9 shrink-0 self-start rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40;
+  }
+
+  a {
+    @apply text-primary no-underline;
+  }
+
+  ul {
+    @apply flex list-none flex-col gap-1.5 p-0;
+  }
+
+  li {
+    @apply text-sm text-foreground;
+  }
+
+  hr {
+    @apply border-border;
+  }
+
+  table {
+    @apply w-full border-collapse overflow-hidden rounded-2xl border border-border bg-card text-sm;
+  }
+
+  th,
+  td {
+    @apply border-b border-border px-3 py-2 text-left align-middle;
+  }
+
+  thead th {
+    @apply bg-secondary text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+
+  tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  strong {
+    @apply text-foreground;
+  }
+}
